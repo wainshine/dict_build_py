@@ -217,8 +217,10 @@ dict_build_py/
 │   ├── pos_tag.py        # 词性标注 (jieba)
 │   ├── pipeline.py       # 流程编排 + 编码检测 + 哈希分桶排序
 │   └── data/pos_prop.txt # 位置成词概率
-└── tests/
-    └── test_extract.py   # 85 个单元测试
+├── tests/
+│   └── test_extract.py   # 85 个单元测试
+└── audit/r01/
+    └── AUDIT-RECEIPT.md  # W1 整改回执
 ```
 
 ## 与 dict_build (Java) 版本的差异
@@ -252,6 +254,7 @@ dict_build_py/
 | [HANDOVER.md](HANDOVER.md) | 当前状态、待办、坑、下一步 | 接手/交接 |
 | [CONTRACTS.md](CONTRACTS.md) | 对外产物契约、不变量、兼容承诺 | 改输出/接下游 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本历史 | 发版/追溯 |
+| [audit/r01/AUDIT-RECEIPT.md](audit/r01/AUDIT-RECEIPT.md) | W1 整改回执（问题→文件→commit→验证） | 审计复验 |
 
 ## 开发与接手
 
