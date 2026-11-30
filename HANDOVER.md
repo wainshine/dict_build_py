@@ -17,13 +17,13 @@
 | 版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 一致） |
 | 分支 / HEAD | `main` / 本轮 W1 整改提交（`git log -1`） |
 | 未提交改动 | 无（W1 文档批 + r01 回执均已提交） |
-| 最近验证 | `python -m pytest tests/ -q` → 85 passed（2026-12-01）；`audit_projects.py` → 问题 0 项；`check_handover.py` 不合格 0 |
+| 最近验证 | `python -m pytest tests/ -q` → 85 passed（2026-12-01）；`audit_projects.py` → 问题 0 项；`check_handover.py` 不合格 0（HANDOVER 随最终提交刷新） |
 | 后台任务 | 无 |
 | 环境 | Python 3.14.2 本机；依赖已装（pytest 可跑）；无需凭据 |
 
 **最近完成**（按时间倒序，只写结果）：
 
-1. 写 [audit/r01/AUDIT-RECEIPT.md](./audit/r01/AUDIT-RECEIPT.md)：3 项 P2 逐条状态、文件、commit、验证输出 — r01 回执
+1. 写 [audit/r01/AUDIT-RECEIPT.md](./audit/r01/AUDIT-RECEIPT.md)：3 项 P2 逐条状态、文件、commit、验证输出；口径校正 `6f22bcb` — r01 回执
 2. 新增 [CONTRACTS.md](./CONTRACTS.md)（6 列 TSV 契约、不变量、失败模式、最小样例；experimental 待签收）— M-P2-2
 3. 新增 [AGENTS.md](./AGENTS.md)（57 行，B-lite 版：3 条红线 / 停问条件 / 验证命令）— M-P1-1
 4. 本文件按五段式重写，补 session_type/goal/known_gaps/audit_round/audit_baseline — DOC-04

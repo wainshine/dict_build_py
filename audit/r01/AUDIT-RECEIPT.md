@@ -137,6 +137,8 @@ CONTRACTS 标 experimental；dict_seg / dict_ner 的实际接线与签收未验�
 
 交付前 `git status --porcelain` 为空；未提交改动 0。
 
+最终复核（与交付提交同批）：`python -m pytest tests/ -q` → `85 passed`；`audit_projects.py --projects dict_build_py --no-write` → `0 项`；`check_handover.py --projects dict_build_py` → `不合格 0`。HANDOVER 随最终提交刷新，避免 AGT-03 新鲜度告警。
+
 ## 6. 审计方复验
 
 | 复验项 | 做法 | 结果 |
