@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|---|---|
 | M-P1-1 | P2 | 新建 57 行 B-lite AGENTS（3 条红线/停问条件/必读顺序/验证命令）；删除 HANDOVER「不建 AGENTS.md」「版本号四处」过期表述，改指 AGENTS + README「开发与接手」 | `AGENTS.md`; `HANDOVER.md`; `README.md`; `CHANGELOG.md` | `9635933` | `wc -l AGENTS.md`；`check_handover.py --projects dict_build_py` | `57 AGENTS.md`；`不合格 0` | 已闭环 |
 | M-P2-2 | P2 | 新建 CONTRACTS（读谁/谁读我/4 条不变量/格式版本/兼容/8 类失败模式/列级 schema/最小样例/变更记录）；消费方按 registry 记 dict_seg、dict_ner 并标「待签收」；README 输出格式段留指针 | `CONTRACTS.md`; `README.md`; `CHANGELOG.md` | `9635933` | `head -1` 产物；连续两次运行 `diff`；消费示例断言 | 6 列 TAB 表头；`diff` 无差异；消费示例输出 `24 words` | 已闭环 |
-| M-P2-doc_profile | P2 | 核实：tracked=22（≤200）、无 docs/（B-lite 要求无）、W1 内容提交 `9635933` 后实测 worktree=1796KB（≤2MB）；原 2676KB 为 `.git` 松散对象未打包时的测量值。仓内无需改档；口径建议见 §5.4 | 无（核实项） | — | `git ls-files \| wc -l`；`du -sk .git`；`du -sk .`；`audit_projects.py` | 22；620KB；1796KB；问题 0 项 | 已消项（核实不成立） |
+| M-P2-doc_profile | P2 | 核实：tracked=22（W1 内容提交 `9635933` 时；回执提交后 23，均 ≤200）、无 docs/（B-lite 要求无）、W1 内容提交后实测 worktree=1796KB（≤2MB；回执提交后约 1.8MB）；原 2676KB 为 `.git` 松散对象未打包时的测量值。仓内无需改档；口径建议见 §5.4 | 无（核实项） | — | `git ls-files \| wc -l`；`du -sk .git`；`du -sk .`；`audit_projects.py` | 22→23；620KB；1796KB（9635933 后）；问题 0 项 | 已消项（核实不成立） |
 
 > commit 列指 W1 内容批提交；回执自身提交见头部「交付 HEAD」。
 
@@ -79,14 +79,14 @@ $ python3 -c "import csv; rows=list(csv.reader(open('/tmp/dbp_sample/out.data', 
 
 ```text
 $ git ls-files | wc -l
-22                       # ≤200 满足
+22                       # W1 内容提交 9635933 时（回执提交后 23），均 ≤200
 
 $ ls docs 2>&1
 ls: docs: No such file or directory      # B-lite 要求「无 docs/」，满足
 
 $ du -sk .git ; du -sk .
 620	.git
-1796	.                    # 1796KB ≤ 2MB，满足
+1796	.                    # 2026-12-01 实测（9635933 后）；随 .git 打包波动，HEAD 复跑约 1.8MB，均 ≤2MB
 
 $ cd ../yiAgent && python3 scripts/audit_projects.py --projects dict_build_py --no-write --fail-on none
 完成：1 个项目｜问题 0 项（P0=0 P1=0 P2=0 P3=0）
@@ -120,6 +120,7 @@ CONTRACTS 标 experimental；dict_seg / dict_ner 的实际接线与签收未验�
 |---|---|---|---|
 | HANDOVER 缺 DOC-04 五段标题与 session_type/goal/known_gaps 字段 | P2（脚本判不合格） | 按五段重写并补字段、audit_round/audit_baseline | `check_handover.py` 不合格 0 |
 | `.gitignore` 缺凭据层（GIT-01） | P3（脚本告警） | 补凭据/编辑器/构建/缓存/大文件规则 | `check_secrets.py` 无风险 |
+| 版本源（W1 范围项） | —（核实项） | pyproject=`1.4.2`、`dict_build/__init__.py` fallback=`1.4.2`、README 头=`1.4.2`、CHANGELOG `[1.4.2]` 四者一致；registry `version_source` 指向 pyproject；无需改动 | `check_drift.py --projects dict_build_py` 漂移 0 项 |
 
 ### 5.4 治理仓待办（不在本仓改）
 
@@ -142,7 +143,7 @@ CONTRACTS 标 experimental；dict_seg / dict_ner 的实际接线与签收未验�
 |---|---|---|
 | M-P1-1 抽查 | `test -f AGENTS.md && wc -l AGENTS.md`；`check_handover.py` | 57 行；不合格 0 |
 | M-P2-2 抽查 | `head -1` 产物；两次运行 `diff`；契约八项对照 | 6 列 TAB；无差异；八项齐全 |
-| M-P2-doc_profile 复算 | `git ls-files \| wc -l`；`du -sk .git`；`du -sk .`；`audit_projects.py` | 22；620KB；1796KB；0 项 |
+| M-P2-doc_profile 复算 | `git ls-files \| wc -l`；`du -sk .git`；`du -sk .`；`audit_projects.py` | 22（9635933）/ 23（HEAD）；620KB；1796KB（9635933 后）/ 约 1.8MB（HEAD）；0 项 |
 | 证据有效性 | 回执命令逐条独立执行 | 通过（2026-12-01） |
 | 是否引入新问题 | `audit_projects.py --projects dict_build_py --no-write` | 0 项 |
 
