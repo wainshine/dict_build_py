@@ -1,5 +1,12 @@
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+htmlcov/
+.idea/
+.vscode/
+*.swp
 *.egg-info/
 dist/
 build/
@@ -12,4 +19,26 @@ words_sort.data
 venv/
 .venv/
 .coverage
+.coverage.*
 *.log
+
+# 凭据与隐私（GIT-01 第⑥层）：永不提交
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+sign_auth.json
+auth.json
+
+# 大文件/归档（GIT-02：>10MB 先问，发布走附件）
+*.zip
+*.tar.gz
+*.whl
+*.egg

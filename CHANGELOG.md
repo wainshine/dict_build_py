@@ -4,6 +4,13 @@
 
 > 发布新版本时，版本号需同步更新三处：`pyproject.toml`、`dict_build/__init__.py`（fallback）、`README.md` 头部，并在本文件追加条目。
 
+## [Unreleased]
+
+- 文档体系（W1，M-P1-1 / M-P2-2）：新增 `AGENTS.md`（57 行，B-lite 版：三条红线/停问条件/验证命令）与 `CONTRACTS.md`（6 列 TSV 产物契约、不变量、失败模式、最小样例；experimental，消费方 dict_seg/dict_ner 待签收）
+- `HANDOVER.md` 按五段式重写（DOC-04），补 session_type/goal/known_gaps/audit_round/audit_baseline，删除「不建 AGENTS.md」「版本号四处」等过期表述
+- `README.md` 增「文档」地图与契约指针；`.gitignore` 补凭据/编辑器/构建/缓存/大文件层（GIT-01）
+- 无代码、业务数据、测试默认值变更；`python -m pytest tests/ -q` 85 passed
+
 ## [1.4.2]
 
 - 修复 BIG5 编码检测误判（P1）：BIG5 字节按 UTF-8+replace 解码会漏出约 2% 偶然 CJK，超过旧的 0.5% 阈值导致误判为 UTF-8；现增加 U+FFFD 比率约束（受损 UTF-8 的 FFFD 率 <1%，BIG5 伪装约 45%）

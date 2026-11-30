@@ -141,7 +141,7 @@ word	freq	pmi	entropy	pos_prob	pos
 | `pos_prob` | 位置成词概率 |
 | `pos` | 词性（ICTCLAS 标准：n=名词, v=动词, a=形容词, d=副词, c=连词, x=未知…） |
 
-按词频降序排列，第一行为表头。
+按词频降序排列，第一行为表头。跨仓消费承诺、不变量与失败模式见 [CONTRACTS.md](CONTRACTS.md)。
 
 ## 使用场景
 
@@ -201,6 +201,8 @@ word	freq	pmi	entropy	pos_prob	pos
 dict_build_py/
 ├── pyproject.toml
 ├── LICENSE
+├── AGENTS.md             # Agent 工作纪律（≤60 行）
+├── CONTRACTS.md          # 对外产物契约（6 列 TSV）
 ├── CHANGELOG.md          # 版本历史
 ├── HANDOVER.md           # 会话交接（工作现场快照）
 ├── dict_build/
@@ -240,6 +242,16 @@ dict_build_py/
 ## 版本历史
 
 见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 文档
+
+| 文件 | 唯一职责 | 何时读 |
+|------|---------|--------|
+| [README.md](README.md) | 定位、安装、用法、参数、输出格式 | 首次接触 |
+| [AGENTS.md](AGENTS.md) | Agent 红线、停问条件、验证命令 | 开工前必读 |
+| [HANDOVER.md](HANDOVER.md) | 当前状态、待办、坑、下一步 | 接手/交接 |
+| [CONTRACTS.md](CONTRACTS.md) | 对外产物契约、不变量、兼容承诺 | 改输出/接下游 |
+| [CHANGELOG.md](CHANGELOG.md) | 版本历史 | 发版/追溯 |
 
 ## 开发与接手
 
