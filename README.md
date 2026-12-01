@@ -205,6 +205,8 @@ dict_build_py/
 ├── CONTRACTS.md          # 对外产物契约（6 列 TSV）
 ├── CHANGELOG.md          # 版本历史
 ├── HANDOVER.md           # 会话交接（工作现场快照）
+├── scripts/
+│   └── check.sh          # 本地门禁（pytest + CLI 冒烟）
 ├── dict_build/
 │   ├── __init__.py
 │   ├── __main__.py       # CLI 入口
@@ -260,7 +262,8 @@ dict_build_py/
 
 ```bash
 pip install -e ".[dev]"      # 安装开发依赖（含 pytest）
-python -m pytest tests/ -q   # 运行测试（85 个）
+bash scripts/check.sh        # 本地门禁（pytest + CLI 冒烟，失败非 0 退出）
+python -m pytest tests/ -q   # 仅运行测试（85 个）
 ```
 
 CI：GitHub Actions（`.github/workflows/test.yml`），Linux / macOS / Windows × Python 3.10 / 3.12 / 3.13，push 到 main 或 PR 时触发。

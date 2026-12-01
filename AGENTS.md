@@ -32,6 +32,7 @@
 ## 4. 验证命令（交付前必跑）
 
 ```bash
+bash scripts/check.sh                                       # 期望：OK，退出码 0（pytest 85 passed）
 python -m pytest tests/ -q                                  # 期望：85 passed
 python -m dict_build --help                                 # 期望：退出码 0
 python3 ../yiAgent/scripts/check_links.py --root .          # 期望：未发现断链

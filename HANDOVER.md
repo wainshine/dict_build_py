@@ -4,30 +4,30 @@
 > 本文件记「工作现场」；已发布变更记 [CHANGELOG.md](./CHANGELOG.md)；开发规范与设计不变量见 [README.md](./README.md)「开发与接手」。
 
 > 文档ID：`DBP-HO-001`｜状态：生效｜归属：主会话｜更新：2026-12-01
-> 更新者：编码会话（lead）｜session_type：编码（W1 非代码整改）
-> goal：完成 W1 文档整改（AGENTS/CONTRACTS/HANDOVER/README/CHANGELOG/.gitignore）并交付 r01 审计回执
+> 更新者：编码会话（lead）｜session_type：编码（W2 本地门禁整改）
+> goal：完成 W2 TST-14 本地门禁整改并交付 r02 审计回执
 > writer/until：lead / 2026-12-01（同一时间窗只允许一个写者）
-> audit_round：r01｜audit_baseline：`832e0ec693753652ea32f3b1f92780c9838bca95`（W1 开工基线，2026-12-01）
-> known_gaps：docs/ 目录未建（B-lite 不要求，治理侧待办）；B-lite 体积判定把 .git 计入（当前 1796KB 通过，波动风险）；契约消费方未签收；产物写盘非原子
+> audit_round：r02（进行中）｜audit_baseline：`67a4f00ae12249726500461091d3796a7ed307a5`（W2 开工基线，2026-12-01）
+> known_gaps：本地门禁仅 pytest + CLI 冒烟，无静态检查/lint（TST-14 最低要求，P3 可选）；docs/ 未建（B-lite 不要求，治理侧待办）；B-lite 体积判定把 .git 计入（波动风险）；契约消费方未签收；产物写盘非原子
 
 ## 1. 状态快照
 
 | 项 | 值 |
 |---|---|
 | 版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 一致） |
-| 分支 / HEAD | `main` / 本轮 W1 整改提交（`git log -1`） |
-| 未提交改动 | 无（W1 文档批 + r01 回执均已提交） |
-| 最近验证 | `python -m pytest tests/ -q` → 85 passed（2026-12-01）；`audit_projects.py` → 问题 0 项；`check_handover.py` 不合格 0（HANDOVER 随最终提交刷新） |
+| 分支 / HEAD | `main` / 本轮 W2 整改提交（`git log -1`） |
+| 未提交改动 | 无（W2 门禁批已提交；r02 回执收尾） |
+| 最近验证 | `bash scripts/check.sh` → 退出码 0（85 passed，2026-12-01）；`check_test_gate.py --run` → pass；`audit_projects.py` → 问题 0 项；`check_handover.py` 不合格 0 |
 | 后台任务 | 无 |
 | 环境 | Python 3.14.2 本机；依赖已装（pytest 可跑）；无需凭据 |
 
 **最近完成**（按时间倒序，只写结果）：
 
-1. 写 [audit/r01/AUDIT-RECEIPT.md](./audit/r01/AUDIT-RECEIPT.md)：3 项 P2 逐条状态、文件、commit、验证输出；口径校正 `6f22bcb` — r01 回执
-2. 新增 [CONTRACTS.md](./CONTRACTS.md)（6 列 TSV 契约、不变量、失败模式、最小样例；experimental 待签收）— M-P2-2
-3. 新增 [AGENTS.md](./AGENTS.md)（57 行，B-lite 版：3 条红线 / 停问条件 / 验证命令）— M-P1-1
-4. 本文件按五段式重写，补 session_type/goal/known_gaps/audit_round/audit_baseline — DOC-04
-5. README 增「文档」地图与契约指针；CHANGELOG 记 `[Unreleased]`；.gitignore 补凭据/编辑器/构建层 — GIT-01
+1. 新增 [scripts/check.sh](./scripts/check.sh) 本地门禁（TST-14）：pytest 全量 + CLI 冒烟，失败非 0；实跑 exit 0 — W2
+2. 写 [audit/r01/AUDIT-RECEIPT.md](./audit/r01/AUDIT-RECEIPT.md)：W1 3 项 P2 逐条状态与证据；口径校正 `6f22bcb` — r01 回执
+3. 新增 [CONTRACTS.md](./CONTRACTS.md)（6 列 TSV 契约、不变量、失败模式、最小样例；experimental 待签收）— W1/M-P2-2
+4. 新增 [AGENTS.md](./AGENTS.md)（57 行，B-lite 版：3 条红线 / 停问条件 / 验证命令）— W1/M-P1-1
+5. README 增「文档」地图与契约指针；CHANGELOG 记 `[Unreleased]`；.gitignore 补凭据/编辑器/构建层 — W1/GIT-01
 
 ## 2. 待办
 
@@ -59,10 +59,12 @@
 | 输出可能半截 | 进程在写产物时被 kill | `_write_output` 直接写目标文件，非 `os.replace` 原子写 | 以退出码判断、重跑覆盖；`--work-dir` 续跑；已写入 CONTRACTS §6 | 未修（P3） |
 | HANDOVER 不合格 | 旧版自造段名（当前状态/欠账清单） | DOC-04 要求五段标题固定 | 本文件已按五段重写；用 `check_handover.py` 自检 | 已修 |
 | 提交信息无法追溯 | 旧历史多为「更新」 | 历史习惯；不改写旧提交 | 新提交按 `docs(w1): ...` + body 问题ID/验证 | 规避 |
+| 治理扫描显示 gate=missing | 跑 `check_test_gate.py`（默认只探测） | 它只找 `make ci`/`scripts/check.sh`/`package.json`，探测≠执行 | 用 `--run` 实跑；本仓已补 `scripts/check.sh` | 已修（W2/TST-14） |
 
 ## 4. 验证命令
 
 ```bash
+bash scripts/check.sh                                       # 期望：OK，退出码 0（pytest 85 passed + CLI 冒烟）
 python -m pytest tests/ -q                                  # 期望：85 passed，退出码 0
 python -m dict_build --help                                 # 期望：退出码 0，列出全部参数
 python3 ../yiAgent/scripts/check_handover.py --projects dict_build_py   # 期望：不合格 0
@@ -74,6 +76,7 @@ cd ../yiAgent && python3 scripts/audit_projects.py --projects dict_build_py --no
 
 | 验证项 | 期望结果 | 上次结果 |
 |---|---|---|
+| 本地门禁 | `bash scripts/check.sh` → exit 0 | 2026-12-01 通过 |
 | 单元测试 | 85 passed | 2026-12-01 通过 |
 | HANDOVER 五段/字段 | 不合格 0 | 2026-12-01 通过 |
 | 治理审计（只读） | P0=0 P1=0；P2 0 项 | 2026-12-01 通过 |
