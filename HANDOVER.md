@@ -7,7 +7,7 @@
 > 更新者：编码会话（lead）｜session_type：编码（W2 本地门禁整改）
 > goal：完成 W2 TST-14 本地门禁整改并交付 r02 审计回执
 > writer/until：lead / 2026-12-01（同一时间窗只允许一个写者）
-> audit_round：r02（进行中）｜audit_baseline：`67a4f00ae12249726500461091d3796a7ed307a5`（W2 开工基线，2026-12-01）
+> audit_round：r02｜audit_baseline：`67a4f00ae12249726500461091d3796a7ed307a5`（W2 开工基线，2026-12-01）
 > known_gaps：本地门禁仅 pytest + CLI 冒烟，无静态检查/lint（TST-14 最低要求，P3 可选）；docs/ 未建（B-lite 不要求，治理侧待办）；B-lite 体积判定把 .git 计入（波动风险）；契约消费方未签收；产物写盘非原子
 
 ## 1. 状态快照
@@ -16,18 +16,18 @@
 |---|---|
 | 版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 一致） |
 | 分支 / HEAD | `main` / 本轮 W2 整改提交（`git log -1`） |
-| 未提交改动 | 无（W2 门禁批已提交；r02 回执收尾） |
+| 未提交改动 | 无（W2 门禁批 + r02 回执均已提交） |
 | 最近验证 | `bash scripts/check.sh` → 退出码 0（85 passed，2026-12-01）；`check_test_gate.py --run` → pass；`audit_projects.py` → 问题 0 项；`check_handover.py` 不合格 0 |
 | 后台任务 | 无 |
 | 环境 | Python 3.14.2 本机；依赖已装（pytest 可跑）；无需凭据 |
 
 **最近完成**（按时间倒序，只写结果）：
 
-1. 新增 [scripts/check.sh](./scripts/check.sh) 本地门禁（TST-14）：pytest 全量 + CLI 冒烟，失败非 0；实跑 exit 0 — W2
-2. 写 [audit/r01/AUDIT-RECEIPT.md](./audit/r01/AUDIT-RECEIPT.md)：W1 3 项 P2 逐条状态与证据；口径校正 `6f22bcb` — r01 回执
-3. 新增 [CONTRACTS.md](./CONTRACTS.md)（6 列 TSV 契约、不变量、失败模式、最小样例；experimental 待签收）— W1/M-P2-2
-4. 新增 [AGENTS.md](./AGENTS.md)（57 行，B-lite 版：3 条红线 / 停问条件 / 验证命令）— W1/M-P1-1
-5. README 增「文档」地图与契约指针；CHANGELOG 记 `[Unreleased]`；.gitignore 补凭据/编辑器/构建层 — W1/GIT-01
+1. 写 [audit/r02/AUDIT-RECEIPT.md](./audit/r02/AUDIT-RECEIPT.md)：TST-14 闭环证据（门禁 exit 0、失败路径 exit 4、`check_test_gate --run` pass）— r02 回执
+2. 新增 [scripts/check.sh](./scripts/check.sh) 本地门禁（TST-14）：pytest 全量 + CLI 冒烟，失败非 0；实跑 exit 0 — W2
+3. 写 [audit/r01/AUDIT-RECEIPT.md](./audit/r01/AUDIT-RECEIPT.md)：W1 3 项 P2 逐条状态与证据；口径校正 `6f22bcb` — r01 回执
+4. 新增 [CONTRACTS.md](./CONTRACTS.md)（6 列 TSV 契约、不变量、失败模式、最小样例；experimental 待签收）— W1/M-P2-2
+5. 新增 [AGENTS.md](./AGENTS.md)（57 行，B-lite 版：3 条红线 / 停问条件 / 验证命令）— W1/M-P1-1
 
 ## 2. 待办
 
@@ -84,10 +84,10 @@ cd ../yiAgent && python3 scripts/audit_projects.py --projects dict_build_py --no
 
 ## 5. 下一步第一个动作
 
-**动作**：主会话按 r01 回执 §6 复验：在 `/Users/wainshine/newAI/dict_build_py` 跑 `git status --porcelain`、`python3 ../yiAgent/scripts/audit_projects.py --projects dict_build_py --no-write --fail-on none`，并按 AUD-13 抽样复核 W1 commit `9635933` 与回执证据。
+**动作**：主会话/治理仓按 W2 `ACCEPTANCE` 对本仓 r02 回执代签：跑 `bash scripts/check.sh`、`python3 ../yiAgent/scripts/check_test_gate.py --projects dict_build_py --run`，抽样复核 W2 commit `2f50fdc`，并把 `reports/w2-scan` 的 TST-14 状态回写为已闭环。
 
-**为什么是它**：回执未复验前不算闭环（AUD-12/13）；同时要把 §5.4 治理仓待办（registry/w1-dispatch/INDEX）回写。
+**为什么是它**：TST-14 是 W2 三项剩余硬缺口之一；回执未复验前不算闭环（AUD-12/13）。
 
-**做完后的预期状态**：回执复验结论改为「已通过」并签字；派发单 3 项状态同步为已闭环/已消项。
+**做完后的预期状态**：r02 复验结论改为「已通过」；W2 汇总/验收台账中 dict_build_py 的 gate 显示 ok。
 
 **如果做不下去**：先跑 `git log --oneline -3` 与 `git status --porcelain` 收集现场，把阻塞写进本文件 §2，不要先改代码。

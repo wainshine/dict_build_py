@@ -221,8 +221,11 @@ dict_build_py/
 │   └── data/pos_prop.txt # 位置成词概率
 ├── tests/
 │   └── test_extract.py   # 85 个单元测试
-└── audit/r01/
-    └── AUDIT-RECEIPT.md  # W1 整改回执
+└── audit/
+    ├── r01/
+    │   └── AUDIT-RECEIPT.md  # W1 整改回执
+    └── r02/
+        └── AUDIT-RECEIPT.md  # W2 整改回执（本地门禁）
 ```
 
 ## 与 dict_build (Java) 版本的差异
@@ -257,6 +260,7 @@ dict_build_py/
 | [CONTRACTS.md](CONTRACTS.md) | 对外产物契约、不变量、兼容承诺 | 改输出/接下游 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本历史 | 发版/追溯 |
 | [audit/r01/AUDIT-RECEIPT.md](audit/r01/AUDIT-RECEIPT.md) | W1 整改回执（问题→文件→commit→验证） | 审计复验 |
+| [audit/r02/AUDIT-RECEIPT.md](audit/r02/AUDIT-RECEIPT.md) | W2 整改回执（TST-14 本地门禁） | 审计复验 |
 
 ## 开发与接手
 
