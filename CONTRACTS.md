@@ -112,12 +112,12 @@
 生成命令：
 
 ```bash
-python -m dict_build /tmp/dbp_sample/corpus.txt -o /tmp/dbp_sample/out.data \
+python3 -m dict_build /tmp/dbp_sample/corpus.txt -o /tmp/dbp_sample/out.data \
   --max-len 3 --min-freq 1 --pmi-threshold -10 --entropy-threshold 0 \
   --pos-threshold 0 --workers 1 --mem 64
 ```
 
-输出（前 3 行数据，实测 2026-12-01）：
+输出（前 3 行数据，实测 2026-12-01；2026-12-13 复跑逐字节一致）：
 
 ```text
 word	freq	pmi	entropy	pos_prob	pos
@@ -139,3 +139,4 @@ python -c "import csv; rows=list(csv.reader(open('/tmp/dbp_sample/out.data', enc
 | 版本 | 日期 | 变更 | 类型 | 工单/REQ | 消费方签收 |
 |---|---|---|---|---|---|
 | v1.0 | 2026-12-01 | 首版：登记 6 列 TSV 产物、不变量、失败模式与最小样例 | 兼容 | — | 待签收（dict_seg / dict_ner） |
+| v1.0 | 2026-12-13 | 复核：最小样例复跑一致；生成命令统一 `python3`（不改字段/语义） | 兼容 | review-1213 | 待签收（dict_seg / dict_ner） |

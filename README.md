@@ -220,7 +220,7 @@ dict_build_py/
 │   ├── pipeline.py       # 流程编排 + 编码检测 + 哈希分桶排序
 │   └── data/pos_prop.txt # 位置成词概率
 ├── tests/
-│   └── test_extract.py   # 85 个单元测试
+│   └── test_extract.py   # 单元测试（数量以 pytest 收集为准）
 └── audit/
     ├── r01/
     │   └── AUDIT-RECEIPT.md  # W1 整改回执
@@ -262,13 +262,15 @@ dict_build_py/
 | [audit/r01/AUDIT-RECEIPT.md](audit/r01/AUDIT-RECEIPT.md) | W1 整改回执（问题→文件→commit→验证） | 审计复验 |
 | [audit/r02/AUDIT-RECEIPT.md](audit/r02/AUDIT-RECEIPT.md) | W2 整改回执（TST-14 本地门禁） | 审计复验 |
 
-## 开发与接手
+## 测试与验证（开发与接手）
 
 ```bash
 pip install -e ".[dev]"      # 安装开发依赖（含 pytest）
-bash scripts/check.sh        # 本地门禁（pytest + CLI 冒烟，失败非 0 退出）
-python -m pytest tests/ -q   # 仅运行测试（85 个）
+bash scripts/check.sh        # 冒烟/锚点命令（TST-05）：pytest 全量 + CLI 冒烟，失败非 0 退出
+python3 -m pytest tests/ -q  # 仅运行测试（Windows 无 python3 时用 python）
 ```
+
+冒烟/锚点命令就是 `bash scripts/check.sh`：约 4 秒、只读、零网络依赖，退出码 0 = 通过（TST-05）。
 
 CI：GitHub Actions（`.github/workflows/test.yml`），Linux / macOS / Windows × Python 3.10 / 3.12 / 3.13，push 到 main 或 PR 时触发。
 
@@ -284,6 +286,16 @@ CI：GitHub Actions（`.github/workflows/test.yml`），Linux / macOS / Windows 
 | 熵计算流式 | `compute_entropy_from_sorted` 为 O(1) 内存流式，输入必须已排序；任何改动不得引入全量物化 |
 
 版本号规则：发布新版本时需同步更新 `pyproject.toml`、`dict_build/__init__.py`（fallback）、README 头部三处，并在 CHANGELOG.md 记录。
+
+## 已知限制
+
+| 限制 | 影响 | 现状/规避 |
+|---|---|---|
+| Windows 为实验性支持 | 大文件排序阶段可能直接报错退出 | 需自行提供 GNU coreutils `sort`（Git Bash / MSYS2 / WSL），否则明确报错 |
+| 产物写盘非原子 | 进程被 kill 时输出路径可能留下半截文件 | 以退出码判断、重跑覆盖；长任务用 `--work-dir` 断点续跑（P3 未修，见 CONTRACTS §6） |
+| 契约 `v1` 为 experimental | 列名/语义变更只保证记录与通知，未承诺稳定 | 消费方 dict_seg/dict_ner 尚未签收；签收后升 stable（CONTRACTS §5） |
+| 本地门禁无静态检查/lint | 风格/类型问题不进本地门禁 | TST-14 最低要求已满足；lint 为 P3 可选，见 HANDOVER §2 |
+| 无 `docs/` 目录 | 文档地图只到 README「文档」表 | registry 档位为 `doc_profile: B-lite`，docs/ 地图不强制 |
 
 ## 致谢
 
