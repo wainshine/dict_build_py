@@ -3,35 +3,29 @@
 > 会话代际交接文档。接手先读本文件，再读 [AGENTS.md](./AGENTS.md)、[CONTRACTS.md](./CONTRACTS.md)。
 > 本文件记「工作现场」；已发布变更记 [CHANGELOG.md](./CHANGELOG.md)；开发规范与设计不变量见 [README.md](./README.md)「测试与验证（开发与接手）」。
 
-> 文档ID：`DBP-HO-001`｜状态：生效｜归属：主会话｜更新：2026-12-13 21:40
+> 文档ID：`DBP-HO-001`｜状态：生效｜归属：主会话｜更新：2026-12-13 21:18
 > 更新者：`lead`（DSH 主会话）｜session_type：编码（review-1213 存量项目自审整改）
 > session-id：`review-1213/dict_build_py/lead`｜goal：review-1213 自审→自修→自验并交付回执｜下一步执行者：主会话（回执复验/代签由治理侧或审计会话执行）
 > writer/until：`lead` / `2026-12-13 23:00`｜known_gaps：契约消费方未签收；产物写盘非原子（P3）；本地门禁无静态检查/lint（P3）；docs/ 未建（B-lite 豁免）；r02/W2 代签仍待治理侧
 > audit-round：`review-1213`｜audit-baseline：`03bfe13`（本轮自审对象 commit；上一轮回执 `audit/r02/AUDIT-RECEIPT.md`）
-> 关联：[README](./README.md)、[AGENTS](./AGENTS.md)、[CONTRACTS](./CONTRACTS.md)、[CHANGELOG](./CHANGELOG.md)
+> 关联：[README](./README.md)、[AGENTS](./AGENTS.md)、[CONTRACTS](./CONTRACTS.md)、[CHANGELOG](./CHANGELOG.md)、[本轮回执](./audit/review-1213/AUDIT-RECEIPT.md)
 
 ## 1. 状态快照
 
 | 项 | 值 |
 |---|---|
 | 当前版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 已同步） |
-| Git 分支 / HEAD | `main` / `03bfe13`（本轮自审对象；整改提交见 `git log -1`） |
-| 未提交改动 | 有：本轮 review-1213 文档整改（明细见下），提交后工作区为空 |
+| Git 分支 / HEAD | `main` / `bdabb54`（本轮整改提交；本回执随收口提交落盘，HEAD 以 `git log -1` 为准） |
+| 未提交改动 | 无（整改提交 `bdabb54`；本回执随收口提交落盘） |
 | 版本域 | 产品版本（`1.4.2`；发版由业主签字） |
 | 最近一次验证 | `bash scripts/check.sh` → exit 0（85 passed + CLI 冒烟，2026-12-13） |
 | 已知失败/报错 | 本机无 `python` 命令（`python -m ...` → exit 127）；文档命令已统一 `python3` |
 | 后台任务 | 无 |
 | 环境状态 | Python 3.14.2（`python3`）；依赖已装（pytest/jieba 可跑）；无需凭据或环境变量 |
 
-**未提交改动明细**：
-
-```text
-M AGENTS.md, HANDOVER.md, README.md, CHANGELOG.md, CONTRACTS.md
-```
-
 **最近完成的事**（按时间倒序，只写结果）：
 
-1. review-1213 自审→自修→自验：全门禁复跑通过（2026-12-13），回执随收口提交落盘
+1. review-1213 自审→自修→自验：[回执](./audit/review-1213/AUDIT-RECEIPT.md) A-01~A-07 闭环，全门禁复跑通过（2026-12-13）
 2. 复跑契约最小样例（CONTRACTS §8）：输出与样例逐字节一致（2026-12-13）
 3. 写 [audit/r02/AUDIT-RECEIPT.md](./audit/r02/AUDIT-RECEIPT.md)：TST-14 闭环证据（门禁 exit 0、失败路径 exit 4、`check_test_gate --run` pass）— r02
 4. 新增 [scripts/check.sh](./scripts/check.sh) 本地门禁（TST-14）：pytest 全量 + CLI 冒烟，失败非 0；实跑 exit 0 — W2

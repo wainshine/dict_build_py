@@ -224,8 +224,10 @@ dict_build_py/
 └── audit/
     ├── r01/
     │   └── AUDIT-RECEIPT.md  # W1 整改回执
-    └── r02/
-        └── AUDIT-RECEIPT.md  # W2 整改回执（本地门禁）
+    ├── r02/
+    │   └── AUDIT-RECEIPT.md  # W2 整改回执（本地门禁）
+    └── review-1213/
+        └── AUDIT-RECEIPT.md  # review-1213 自审回执（自审不替代 L2）
 ```
 
 ## 与 dict_build (Java) 版本的差异
@@ -261,6 +263,7 @@ dict_build_py/
 | [CHANGELOG.md](CHANGELOG.md) | 版本历史 | 发版/追溯 |
 | [audit/r01/AUDIT-RECEIPT.md](audit/r01/AUDIT-RECEIPT.md) | W1 整改回执（问题→文件→commit→验证） | 审计复验 |
 | [audit/r02/AUDIT-RECEIPT.md](audit/r02/AUDIT-RECEIPT.md) | W2 整改回执（TST-14 本地门禁） | 审计复验 |
+| [audit/review-1213/AUDIT-RECEIPT.md](audit/review-1213/AUDIT-RECEIPT.md) | review-1213 自审回执（L1，不替代 L2） | 审计复验 |
 
 ## 测试与验证（开发与接手）
 
