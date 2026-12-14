@@ -21,15 +21,17 @@ pip install -e .
 
 ## 用法
 
+> 命令统一 `python3`（本机/CI 口径）；Windows 无 `python3` 时改用 `python`（见「测试与验证」）。
+
 ```bash
 # 单文件
-python -m dict_build /path/to/corpus.txt
+python3 -m dict_build /path/to/corpus.txt
 
 # 目录（递归扫描子目录）
-python -m dict_build /path/to/corpus_dir/
+python3 -m dict_build /path/to/corpus_dir/
 
 # 完整参数
-python -m dict_build input.txt \
+python3 -m dict_build input.txt \
     -o output.txt \
     --max-len 6 \
     --mem 4096 \
@@ -40,7 +42,7 @@ python -m dict_build input.txt \
     --pos-threshold 0.1
 
 # 大任务：固定工作目录 + 断点续跑
-python -m dict_build huge_corpus.txt \
+python3 -m dict_build huge_corpus.txt \
     --work-dir /bigdisk/dict_build_work
 # 中断后直接重跑同一条命令即可从断点继续；--force 忽略断点重跑
 ```
@@ -257,7 +259,7 @@ dict_build_py/
 | 文件 | 唯一职责 | 何时读 |
 |------|---------|--------|
 | [README.md](README.md) | 定位、安装、用法、参数、输出格式 | 首次接触 |
-| [AGENTS.md](AGENTS.md) | Agent 红线、停问条件、验证命令 | 开工前必读 |
+| [AGENTS.md](AGENTS.md) | Agent 角色、红线、停问条件、验证命令 | 开工前必读 |
 | [HANDOVER.md](HANDOVER.md) | 当前状态、待办、坑、下一步 | 接手/交接 |
 | [CONTRACTS.md](CONTRACTS.md) | 对外产物契约、不变量、兼容承诺 | 改输出/接下游 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本历史 | 发版/追溯 |

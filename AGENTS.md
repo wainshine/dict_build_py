@@ -1,6 +1,6 @@
 # AGENTS.md — dict_build_py Agent 准则
 
-> 文档ID：`DBP-AGT-001`｜状态：生效 v1.1｜归属：主会话｜生效：2026-12-01（v1.1 2026-12-13）
+> 文档ID：`DBP-AGT-001`｜状态：生效 v1.2｜归属：主会话｜生效：2026-12-01（v1.1 2026-12-13；v1.2 2026-12-14）
 > 适用范围：任何 Agent（DeepSeek Harness / OpenCode / ZCode / 子智能体）在本仓工作。开工前先读完本文件。
 
 ## 0. 你所在的位置
@@ -38,23 +38,22 @@
 - 开工先按 HANDOVER 待办建计划；能一轮做完的独立步骤连续做完，不中途问"要继续吗"。
 - 只在 5 类情况停下问：需求歧义 / 破坏性不可逆操作 / 对外发布或发版 / 隐私合规 / 跨仓架构取舍（影响 ≥2 仓接口或数据模型）。
 - 其余自行决策并继续，决策写进 [HANDOVER.md](./HANDOVER.md)「决策与坑」；不以"下一步建议"结束一轮。
-- Git：禁止 push、新建/切换分支、amend/rebase/force push；授权任务内允许 commit，格式 `type(scope): 中文主题`（≤30 字），body 写问题ID/原因/验证命令（GIT-12/GIT-14）。
-- 发版、打 tag、改 registry 只能由主会话/业主执行；版本唯一源是 `pyproject.toml`（VER-02），副本 `dict_build/__init__.py`、README 头、`CHANGELOG.md` 须同步。
+- Git：只禁 `pull`/`push`/`reset`/`checkout`/改历史；本地 `add`/`commit` 允许（作者 `yiAgent`，body 标 `AI-Harness:`/`AI-Model:`；格式 `type(scope): 中文主题` ≤30 字，body 写问题ID/原因/验证命令；GIT-12/GIT-14）；分支按 GIT-08/业主授权；不要求 GitHub CLI，pull 不是 commit 前置。
+- 发版、打 tag 须业主签字；registry 属治理仓、本仓只读；版本唯一源是 `pyproject.toml`（VER-02），副本 `dict_build/__init__.py`、README 头、`CHANGELOG.md` 须同步。
 
 ## 5. 验证命令（交付前必跑）
 
 ```bash
 bash scripts/check.sh                                    # 期望：OK，退出码 0（pytest 全绿 + CLI 冒烟）
-python3 -m pytest tests/ -q                              # 期望：全部通过，退出码 0（Windows 无 python3 用 python）
-python3 -m dict_build --help                             # 期望：退出码 0，列出全部参数
 python3 ../yiAgent/scripts/check_links.py --root .       # 期望：未发现断链
 python3 ../yiAgent/scripts/check_secrets.py --path .     # 期望：未发现风险
+python3 ../yiAgent/scripts/project_selfcheck.py --project dict_build_py --json  # 期望：result=PASS
 ```
 
 ## 6. 交付自检
 
 - [ ] 改动只落任务范围；`git status` 只剩本任务预期改动，无意外文件。
-- [ ] §5 命令全绿，证据（命令+输出+时间）已写进回执/HANDOVER。
+- [ ] §5 命令全绿，证据（命令+输出+时间）内嵌回执/HANDOVER（不建 `evidence/` 目录，D-031）。
 - [ ] 改接口/格式/阈值 → 已同步 [CONTRACTS.md](./CONTRACTS.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
 - [ ] 新增/修改链接可达；无死链、无残留模板占位符。
 - [ ] HANDOVER 五段已刷新（含 audit-round/audit-baseline）；未验证项写明「未验证」与原因。

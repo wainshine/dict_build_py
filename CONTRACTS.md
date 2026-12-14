@@ -27,7 +27,7 @@
 
 | 产物 | 路径 | 生成命令 | 是否可重建 | 是否入 git |
 |---|---|---|---|---|
-| 词典 TSV | 输入同目录 `{stem}_{YYYYMMDD}_words_sort.data`（`-o` 可改） | `python -m dict_build INPUT [-o PATH]` | 是（同输入同参数可复现） | 否（`.gitignore` 已排除 `*_words_sort.data`） |
+| 词典 TSV | 输入同目录 `{stem}_{YYYYMMDD}_words_sort.data`（`-o` 可改） | `python3 -m dict_build INPUT [-o PATH]` | 是（同输入同参数可复现） | 否（`.gitignore` 已排除 `*_words_sort.data`） |
 | 中间 n-gram/熵文件 | `--work-dir` 或系统临时目录 | 同上 | 是 | 否 |
 
 ## 3. 不变量
@@ -117,7 +117,7 @@ python3 -m dict_build /tmp/dbp_sample/corpus.txt -o /tmp/dbp_sample/out.data \
   --pos-threshold 0 --workers 1 --mem 64
 ```
 
-输出（前 3 行数据，实测 2026-12-01；2026-12-13 复跑逐字节一致）：
+输出（前 3 行数据，实测 2026-12-01；2026-12-13、2026-12-14 复跑逐字节一致）：
 
 ```text
 word	freq	pmi	entropy	pos_prob	pos
@@ -129,7 +129,7 @@ word	freq	pmi	entropy	pos_prob	pos
 最小消费示例：
 
 ```bash
-python -c "import csv; rows=list(csv.reader(open('/tmp/dbp_sample/out.data', encoding='utf-8'), delimiter='\t')); assert rows[0]==['word','freq','pmi','entropy','pos_prob','pos']; print(len(rows)-1, 'words')"
+python3 -c "import csv; rows=list(csv.reader(open('/tmp/dbp_sample/out.data', encoding='utf-8'), delimiter='\t')); assert rows[0]==['word','freq','pmi','entropy','pos_prob','pos']; print(len(rows)-1, 'words')"
 ```
 
 > 样例必须与实际产物一致；样例过期即契约缺陷。修改样例 = 修改契约，走 §5 流程。
@@ -140,3 +140,4 @@ python -c "import csv; rows=list(csv.reader(open('/tmp/dbp_sample/out.data', enc
 |---|---|---|---|---|---|
 | v1.0 | 2026-12-01 | 首版：登记 6 列 TSV 产物、不变量、失败模式与最小样例 | 兼容 | — | 待签收（dict_seg / dict_ner） |
 | v1.0 | 2026-12-13 | 复核：最小样例复跑一致；生成命令统一 `python3`（不改字段/语义） | 兼容 | review-1213 | 待签收（dict_seg / dict_ner） |
+| v1.0 | 2026-12-14 | 复核：命令与消费示例统一 `python3`；最小样例复跑一致（不改字段/语义） | 兼容 | review-1214 | 待签收（dict_seg / dict_ner） |

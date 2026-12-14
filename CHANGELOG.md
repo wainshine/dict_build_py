@@ -6,12 +6,13 @@
 
 ## [Unreleased]
 
+- review-1214 存量项目自审整改（2026-12-14）：AGENTS 对齐 D-032/GIT-14 Git 边界（只禁 pull/push/reset/checkout/改历史；本地 commit 允许，作者 yiAgent + AI-Harness/AI-Model trailer）与发版/registry 权限表述，§5 补 project_selfcheck（仍≤60 行）；README 用法、CONTRACTS 命令与消费示例统一 `python3`；无代码/业务数据/依赖变更
 - review-1213 存量项目自审整改（2026-12-13）：HANDOVER 补 session-id/下一步执行者/关联/未提交明细/版本域并刷新验证结果；AGENTS 按模板补角色/自主推进/硬纪律（60 行内）；验证命令统一 `python3`（本机无 `python`，原命令 exit 127）；README 补「测试与验证」「已知限制」段与 review-1213 回执指针；CONTRACTS 最小样例复跑一致；无代码/业务数据/依赖变更
 - 新增本地门禁 `scripts/check.sh`（W2/TST-14）：pytest 全量 + CLI 冒烟，任一步失败非 0 退出；HANDOVER/README/AGENTS 已登记命令
 - 文档体系（W1，M-P1-1 / M-P2-2）：新增 `AGENTS.md`（B-lite 版，≤60 行：角色/红线/自主推进/停问条件/验证命令）与 `CONTRACTS.md`（6 列 TSV 产物契约、不变量、失败模式、最小样例；experimental，消费方 dict_seg/dict_ner 待签收）
 - `HANDOVER.md` 按五段式重写（DOC-04），补 session_type/goal/known_gaps/audit_round/audit_baseline，删除「不建 AGENTS.md」「版本号四处」等过期表述
 - `README.md` 增「文档」地图与契约指针；`.gitignore` 补凭据/编辑器/构建/缓存/大文件层（GIT-01）
-- 无代码、业务数据、测试默认值变更；`python -m pytest tests/ -q` 85 passed
+- 无代码、业务数据、测试默认值变更；`python -m pytest tests/ -q` 85 passed（2026-12-01 当时口径；本机现统一 `python3`，见 HANDOVER §3.2）
 
 ## [1.4.2]
 
