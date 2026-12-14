@@ -202,8 +202,8 @@
 - **整改后证据**：
 
 ```text
-命令：test -f audit/review-1214/AUDIT-RECEIPT.md && wc -l audit/review-1214/AUDIT-RECEIPT.md
-输出：282 audit/review-1214/AUDIT-RECEIPT.md
+命令：test -f audit/review-1214/AUDIT-RECEIPT.md && echo exists
+输出：exists（本回执；差异核对附记见 §7，行数以 `wc -l` 为准）
 命令：grep -n "review-1214" README.md HANDOVER.md
 输出：
 README.md:233:    └── review-1214/
@@ -280,3 +280,41 @@ check_test_gate    exit=0  bash scripts/check.sh → exit 0（85 passed + CLI �
 
 - 复验人：治理侧/审计会话（待指派，本会话为自审方，不代签）｜复验日期：待定｜结论：**待复验**（自审不替代 L2）
 - 签字：不需要人工 md 签字；验收结论以治理仓 `reports/CURRENT.md` 与审计台账（`reports/audits/INDEX.md`）为准（AUD-27）。
+
+## 7. 回执附记（review-1214 差异核对，2026-12-14 21:08）
+
+> 触发：review-1214 已基本跑完后按业主指令做差异核对（不重审、不扩大范围）；依据治理仓只读 `docs/14-项目注册与接入.md` §14.3.1 步骤 6“本轮文档同步”（治理仓 HEAD `66d4fd6`）。
+
+### 7.1 核对结果
+
+- 回执/本轮文档轮次：本回执为 `audit/review-1214/AUDIT-RECEIPT.md`、审计轮次 `review-1214`、标题日期 2026-12-14；HANDOVER `audit-round: review-1214`、`audit-baseline: e11936e`；README 文档表/项目结构、CONTRACTS §9、CHANGELOG 均含 review-1214 本轮项；review-1213 只作历史轮次/上一轮引用。**未把 review-1213 当本轮**。
+- 差异缺口（P2）：按步骤 6 核对，AGENTS 的 Git 口径与 README「测试与验证」测试/门禁声明缺少 review-1214 本轮标识（`docs/` 未建，B-lite 由 README 文档表代行文档地图）。
+- 处置：本地补文档（不改回执主体/历史回执/业务代码/数据/凭据/治理仓）；回执附记本节。
+
+### 7.2 整改与复验证据
+
+- 整改内容：`AGENTS.md` Git 口径补“存量治理自审（review-1213、本轮 review-1214）可在本地 main 提交（不 push），新编码任务默认 `feat/`/`fix/` 短分支”；`README.md`「测试与验证」补本轮 review-1214 声明；`HANDOVER.md`/`CHANGELOG.md` 同步记录。
+- 整改提交：`400473b`；本附记随收口提交落盘（最终 HEAD 以 `git log -1` 为准）。
+
+```text
+命令：grep -n "review-1214" AGENTS.md README.md HANDOVER.md | wc -l
+输出：15
+命令：grep -n "review-1214" AGENTS.md README.md
+输出：
+AGENTS.md:41:...；存量治理自审（review-1213、本轮 review-1214）可在本地 main 提交（不 push）...
+README.md:233:    └── review-1214/
+README.md:234:        └── AUDIT-RECEIPT.md  # review-1214 自审回执（自审不替代 L2）
+README.md:271:| [audit/review-1214/AUDIT-RECEIPT.md](audit/review-1214/AUDIT-RECEIPT.md) | review-1214 自审回执（L1，不替代 L2） | 审计复验 |
+README.md:275:> 本轮 review-1214 自审：本地测试/门禁声明与实际一致（`bash scripts/check.sh` 实跑 pytest 全量 + CLI 冒烟；无新增运行依赖）。
+命令：python3 ../yiAgent/scripts/project_selfcheck.py --project dict_build_py --json --run-tests --history
+输出：result=PASS；head=400473b；dirty=false；audit_projects issues=0 P0=0 P1=0 P2=0；audit_evidence_dir 无 evidence/；check_handover ✅；check_drift ✅；check_secrets 0 项风险；check_test_gate exit 0（85 passed + CLI 冒烟）；generated_at=2026-12-14 21:08
+命令：bash scripts/check.sh
+输出：85 passed, 1 warning；==> OK: 本地门禁通过；exit=0
+命令：python3 ../yiAgent/scripts/check_links.py --root .
+输出：扫描 9 个 Markdown 文件，检查 46 条相对链接/锚点；✅ 未发现断链；exit=0
+命令：git status --short
+输出：（空）
+时间：2026-12-14 21:08
+```
+
+- 结论：差异核对完成；本轮文档均指向 review-1214，review-1213 历史保留未覆盖；无 P0/P1、凭据/隐私或历史清理动作；自审 L1 不替代 L2；治理仓只读未改。

@@ -15,8 +15,8 @@
 | 项 | 值 |
 |---|---|
 | 当前版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 已同步） |
-| Git 分支 / HEAD | `main` / `4087532`（review-1214 收口提交；差异核对随本次提交落盘，HEAD 以 `git log -1` 为准） |
-| 未提交改动 | 无（整改提交 `c81fdeb`、`79bba4e`、`4087532`；差异核对随本次提交落盘） |
+| Git 分支 / HEAD | `main` / `400473b`（review-1214 差异核对提交；本回执附记随收口提交落盘，HEAD 以 `git log -1` 为准） |
+| 未提交改动 | 无（整改提交 `c81fdeb`、`79bba4e`、`4087532`、`400473b`；本回执附记随收口提交落盘） |
 | 版本域 | 产品版本（`1.4.2`；发版由业主签字） |
 | 最近一次验证 | `bash scripts/check.sh` → exit 0（85 passed + CLI 冒烟，2026-12-14）；`project_selfcheck` → PASS（2026-12-14） |
 | 已知失败/报错 | 本机无 `python` 命令（`python -m ...` → exit 127）；README/CONTRACTS 用法与验证命令已统一 `python3` |
@@ -26,12 +26,12 @@
 **未提交改动明细**：
 
 ```text
-无（整改与收口提交后工作区 clean；差异核对随本次提交落盘）
+无（整改、收口与差异核对提交后工作区 clean；本回执附记随收口提交落盘）
 ```
 
 **最近完成的事**（按时间倒序，只写结果）：
 
-1. review-1214 自审→自修→自验：[回执](./audit/review-1214/AUDIT-RECEIPT.md) B-01~B-06 闭环，AGENTS/CONTRACTS/README/CHANGELOG/HANDOVER 对齐现行规范，全门禁复跑通过（2026-12-14）；差异核对按 `docs/14` §14.3.1 步骤 6 补 AGENTS/README 本轮 review-1214 标识
+1. review-1214 自审→自修→自验：[回执](./audit/review-1214/AUDIT-RECEIPT.md) B-01~B-06 闭环，AGENTS/CONTRACTS/README/CHANGELOG/HANDOVER 对齐现行规范，全门禁复跑通过（2026-12-14）；差异核对按 `docs/14` §14.3.1 步骤 6 补 AGENTS/README 本轮 review-1214 标识，回执 §7 附记
 2. review-1213 自审→自修→自验：[回执](./audit/review-1213/AUDIT-RECEIPT.md) A-01~A-07 闭环，全门禁复跑通过（2026-12-13）
 3. 复跑契约最小样例（CONTRACTS §8）：输出与样例逐字节一致（2026-12-14）
 4. 写 [audit/r02/AUDIT-RECEIPT.md](./audit/r02/AUDIT-RECEIPT.md)：TST-14 闭环证据（门禁 exit 0、失败路径 exit 4、`check_test_gate --run` pass）— r02
@@ -98,7 +98,7 @@ cd ../yiAgent && python3 scripts/audit_projects.py --projects dict_build_py --no
 | 单元测试 | 全部通过 | 2026-12-14 通过 |
 | 契约样例 | CONTRACTS §8 输出与样例一致 | 2026-12-14 通过（逐字节 diff 一致） |
 | HANDOVER 五段/字段 | 不合格 0 | 2026-12-14 通过 |
-| 治理自检 | `project_selfcheck` result=PASS | 2026-12-14 通过（head 79bba4e，dirty=false，P0/P1/P2=0） |
+| 治理自检 | `project_selfcheck` result=PASS | 2026-12-14 通过（head 400473b，dirty=false，P0/P1/P2=0） |
 | 链接/凭据/漂移 | 无断链、无风险、0 漂移 | 2026-12-14 通过 |
 
 ## 5. 下一步第一个动作
