@@ -8,15 +8,15 @@
 > session-id：`review-1214/dict_build_py/lead`｜goal：review-1214 自审→自修→自验并交付回执｜下一步执行者：主会话（回执复验/代签由治理侧或审计会话执行）
 > writer/until：`lead` / `2026-12-14 23:00`｜known_gaps：契约消费方未签收；产物写盘非原子（P3）；本地门禁无静态检查/lint（P3）；docs/ 未建（B-lite 豁免）；r02/W2 代签仍待治理侧；registry health=warn 待治理侧复验
 > audit-round：`review-1214`｜audit-baseline：`e11936e`（本轮自审对象 commit；上一轮回执 `audit/review-1213/AUDIT-RECEIPT.md`）
-> 关联：[README](./README.md)、[AGENTS](./AGENTS.md)、[CONTRACTS](./CONTRACTS.md)、[CHANGELOG](./CHANGELOG.md)、[上一轮回执](./audit/review-1213/AUDIT-RECEIPT.md)
+> 关联：[README](./README.md)、[AGENTS](./AGENTS.md)、[CONTRACTS](./CONTRACTS.md)、[CHANGELOG](./CHANGELOG.md)、[上一轮回执](./audit/review-1213/AUDIT-RECEIPT.md)、[本轮回执](./audit/review-1214/AUDIT-RECEIPT.md)
 
 ## 1. 状态快照
 
 | 项 | 值 |
 |---|---|
 | 当前版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 已同步） |
-| Git 分支 / HEAD | `main` / `c81fdeb`（H1 整改提交；本回执随收口提交落盘，HEAD 以 `git log -1` 为准） |
-| 未提交改动 | 无（整改提交 `c81fdeb`；本回执随收口提交落盘） |
+| Git 分支 / HEAD | `main` / `79bba4e`（H2 交接提交；本回执随收口提交落盘，HEAD 以 `git log -1` 为准） |
+| 未提交改动 | 无（整改提交 `c81fdeb`、`79bba4e`；本回执随收口提交落盘） |
 | 版本域 | 产品版本（`1.4.2`；发版由业主签字） |
 | 最近一次验证 | `bash scripts/check.sh` → exit 0（85 passed + CLI 冒烟，2026-12-14）；`project_selfcheck` → PASS（2026-12-14） |
 | 已知失败/报错 | 本机无 `python` 命令（`python -m ...` → exit 127）；README/CONTRACTS 用法与验证命令已统一 `python3` |
@@ -26,12 +26,12 @@
 **未提交改动明细**：
 
 ```text
-无（H1 整改提交 `c81fdeb` 后工作区 clean；本回执随收口提交落盘）
+无（H1/H2 整改提交后工作区 clean；本回执随收口提交落盘）
 ```
 
 **最近完成的事**（按时间倒序，只写结果）：
 
-1. review-1214 自审→自修→自验：B-01~B-06 闭环，AGENTS/CONTRACTS/README/CHANGELOG/HANDOVER 对齐现行规范，全门禁复跑通过（2026-12-14）
+1. review-1214 自审→自修→自验：[回执](./audit/review-1214/AUDIT-RECEIPT.md) B-01~B-06 闭环，AGENTS/CONTRACTS/README/CHANGELOG/HANDOVER 对齐现行规范，全门禁复跑通过（2026-12-14）
 2. review-1213 自审→自修→自验：[回执](./audit/review-1213/AUDIT-RECEIPT.md) A-01~A-07 闭环，全门禁复跑通过（2026-12-13）
 3. 复跑契约最小样例（CONTRACTS §8）：输出与样例逐字节一致（2026-12-14）
 4. 写 [audit/r02/AUDIT-RECEIPT.md](./audit/r02/AUDIT-RECEIPT.md)：TST-14 闭环证据（门禁 exit 0、失败路径 exit 4、`check_test_gate --run` pass）— r02
@@ -56,7 +56,7 @@
 
 | ID | 决策 | 原因 |
 |---|---|---|
-| 2026-12-14 | review-1214 沿用本地 main 提交（不 push），回执统一 `audit/review-1214/`；整改与回执分 H1/H2 提交 | 任务边界与 D-031 证据内嵌；回执需引用整改 commit；D-033 允许存量整改在本地 main 提交 |
+| 2026-12-14 | review-1214 沿用本地 main 提交（不 push），回执统一 `audit/review-1214/`；整改、交接刷新、回执收口分三次提交 | 任务边界与 D-031 证据内嵌；回执需引用整改 commit；D-033 允许存量整改在本地 main 提交 |
 | 2026-12-14 | AGENTS Git 口径改为 D-032/GIT-14：只禁 pull/push/reset/checkout/改历史，本地 commit 允许（作者 yiAgent + AI-Harness/AI-Model） | 项目仓 AGENTS 与治理现行口径对齐，避免后续会话误拒合规本地提交 |
 | 2026-12-13 | 验证命令统一 `python3`（Windows 注明用 `python`） | 本机只有 `python3`，原 `python -m ...` 复现即 exit 127；回执要求命令可独立运行 |
 | 2026-12-13 | review-1213 结论写「自审（L1）」，复验状态「待复验」 | 自审不替代 L2；不给自己审计的对象签字 |
@@ -97,7 +97,7 @@ cd ../yiAgent && python3 scripts/audit_projects.py --projects dict_build_py --no
 | 单元测试 | 全部通过 | 2026-12-14 通过 |
 | 契约样例 | CONTRACTS §8 输出与样例一致 | 2026-12-14 通过（逐字节 diff 一致） |
 | HANDOVER 五段/字段 | 不合格 0 | 2026-12-14 通过 |
-| 治理自检 | `project_selfcheck` result=PASS | 2026-12-14 通过（P0/P1/P2=0） |
+| 治理自检 | `project_selfcheck` result=PASS | 2026-12-14 通过（head 79bba4e，dirty=false，P0/P1/P2=0） |
 | 链接/凭据/漂移 | 无断链、无风险、0 漂移 | 2026-12-14 通过 |
 
 ## 5. 下一步第一个动作
