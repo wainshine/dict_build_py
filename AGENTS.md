@@ -38,7 +38,7 @@
 - 开工先按 HANDOVER 待办建计划；能一轮做完的独立步骤连续做完，不中途问"要继续吗"。
 - 只在 5 类情况停下问：需求歧义 / 破坏性不可逆操作 / 对外发布或发版 / 隐私合规 / 跨仓架构取舍（影响 ≥2 仓接口或数据模型）。
 - 其余自行决策并继续，决策写进 [HANDOVER.md](./HANDOVER.md)「决策与坑」；不以"下一步建议"结束一轮。
-- Git：只禁 `pull`/`push`/`reset`/`checkout`/改历史；本地 `add`/`commit` 允许（作者 `yiAgent`，body 标 `AI-Harness:`/`AI-Model:`；格式 `type(scope): 中文主题` ≤30 字，body 写问题ID/原因/验证命令；GIT-12/GIT-14）；分支按 GIT-08/业主授权；不要求 GitHub CLI，pull 不是 commit 前置。
+- Git：只禁 `pull`/`push`/`reset`/`checkout`/改历史；本地 `add`/`commit` 允许（作者 `yiAgent`，body 标 `AI-Harness:`/`AI-Model:`；格式 `type(scope): 中文主题` ≤30 字，body 写问题ID/原因/验证命令；GIT-12/GIT-14）；存量治理自审（review-1213、本轮 review-1214）可在本地 main 提交（不 push），新编码任务默认 `feat/`/`fix/` 短分支；不要求 GitHub CLI，pull 不是 commit 前置。
 - 发版、打 tag 须业主签字；registry 属治理仓、本仓只读；版本唯一源是 `pyproject.toml`（VER-02），副本 `dict_build/__init__.py`、README 头、`CHANGELOG.md` 须同步。
 
 ## 5. 验证命令（交付前必跑）

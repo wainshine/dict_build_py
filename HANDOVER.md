@@ -3,7 +3,7 @@
 > 会话代际交接文档。接手先读本文件，再读 [AGENTS.md](./AGENTS.md)、[CONTRACTS.md](./CONTRACTS.md)。
 > 本文件记「工作现场」；已发布变更记 [CHANGELOG.md](./CHANGELOG.md)；开发规范与设计不变量见 [README.md](./README.md)「测试与验证（开发与接手）」。
 
-> 文档ID：`DBP-HO-001`｜状态：生效｜归属：主会话｜更新：2026-12-14 20:50
+> 文档ID：`DBP-HO-001`｜状态：生效｜归属：主会话｜更新：2026-12-14 21:08
 > 更新者：`lead`（DSH 主会话）｜session_type：编码（review-1214 存量项目自审整改）
 > session-id：`review-1214/dict_build_py/lead`｜goal：review-1214 自审→自修→自验并交付回执｜下一步执行者：主会话（回执复验/代签由治理侧或审计会话执行）
 > writer/until：`lead` / `2026-12-14 23:00`｜known_gaps：契约消费方未签收；产物写盘非原子（P3）；本地门禁无静态检查/lint（P3）；docs/ 未建（B-lite 豁免）；r02/W2 代签仍待治理侧；registry health=warn 待治理侧复验
@@ -15,8 +15,8 @@
 | 项 | 值 |
 |---|---|
 | 当前版本 | `1.4.2`（唯一源 `pyproject.toml`；副本 `dict_build/__init__.py`、README 头、CHANGELOG 已同步） |
-| Git 分支 / HEAD | `main` / `79bba4e`（H2 交接提交；本回执随收口提交落盘，HEAD 以 `git log -1` 为准） |
-| 未提交改动 | 无（整改提交 `c81fdeb`、`79bba4e`；本回执随收口提交落盘） |
+| Git 分支 / HEAD | `main` / `4087532`（review-1214 收口提交；差异核对随本次提交落盘，HEAD 以 `git log -1` 为准） |
+| 未提交改动 | 无（整改提交 `c81fdeb`、`79bba4e`、`4087532`；差异核对随本次提交落盘） |
 | 版本域 | 产品版本（`1.4.2`；发版由业主签字） |
 | 最近一次验证 | `bash scripts/check.sh` → exit 0（85 passed + CLI 冒烟，2026-12-14）；`project_selfcheck` → PASS（2026-12-14） |
 | 已知失败/报错 | 本机无 `python` 命令（`python -m ...` → exit 127）；README/CONTRACTS 用法与验证命令已统一 `python3` |
@@ -26,12 +26,12 @@
 **未提交改动明细**：
 
 ```text
-无（H1/H2 整改提交后工作区 clean；本回执随收口提交落盘）
+无（整改与收口提交后工作区 clean；差异核对随本次提交落盘）
 ```
 
 **最近完成的事**（按时间倒序，只写结果）：
 
-1. review-1214 自审→自修→自验：[回执](./audit/review-1214/AUDIT-RECEIPT.md) B-01~B-06 闭环，AGENTS/CONTRACTS/README/CHANGELOG/HANDOVER 对齐现行规范，全门禁复跑通过（2026-12-14）
+1. review-1214 自审→自修→自验：[回执](./audit/review-1214/AUDIT-RECEIPT.md) B-01~B-06 闭环，AGENTS/CONTRACTS/README/CHANGELOG/HANDOVER 对齐现行规范，全门禁复跑通过（2026-12-14）；差异核对按 `docs/14` §14.3.1 步骤 6 补 AGENTS/README 本轮 review-1214 标识
 2. review-1213 自审→自修→自验：[回执](./audit/review-1213/AUDIT-RECEIPT.md) A-01~A-07 闭环，全门禁复跑通过（2026-12-13）
 3. 复跑契约最小样例（CONTRACTS §8）：输出与样例逐字节一致（2026-12-14）
 4. 写 [audit/r02/AUDIT-RECEIPT.md](./audit/r02/AUDIT-RECEIPT.md)：TST-14 闭环证据（门禁 exit 0、失败路径 exit 4、`check_test_gate --run` pass）— r02
@@ -58,6 +58,7 @@
 |---|---|---|
 | 2026-12-14 | review-1214 沿用本地 main 提交（不 push），回执统一 `audit/review-1214/`；整改、交接刷新、回执收口分三次提交 | 任务边界与 D-031 证据内嵌；回执需引用整改 commit；D-033 允许存量整改在本地 main 提交 |
 | 2026-12-14 | AGENTS Git 口径改为 D-032/GIT-14：只禁 pull/push/reset/checkout/改历史，本地 commit 允许（作者 yiAgent + AI-Harness/AI-Model） | 项目仓 AGENTS 与治理现行口径对齐，避免后续会话误拒合规本地提交 |
+| 2026-12-14 | 差异核对：按 docs/14 §14.3.1 步骤 6 把 review-1214 写入 AGENTS Git 口径与 README 测试/门禁声明 | 治理新增本轮文档同步要求；回执/HANDOVER 已为 review-1214，仅补 AGENTS/README 缺口 |
 | 2026-12-13 | 验证命令统一 `python3`（Windows 注明用 `python`） | 本机只有 `python3`，原 `python -m ...` 复现即 exit 127；回执要求命令可独立运行 |
 | 2026-12-13 | review-1213 结论写「自审（L1）」，复验状态「待复验」 | 自审不替代 L2；不给自己审计的对象签字 |
 | 2026-12-01 | 不建 `docs/`，用 README「文档」表作 B-lite 文档地图 | registry `doc_profile: B-lite`；docs/01 §2.1 定义 B-lite 不强制 docs 地图 |

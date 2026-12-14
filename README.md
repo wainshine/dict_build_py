@@ -272,6 +272,8 @@ dict_build_py/
 
 ## 测试与验证（开发与接手）
 
+> 本轮 review-1214 自审：本地测试/门禁声明与实际一致（`bash scripts/check.sh` 实跑 pytest 全量 + CLI 冒烟；无新增运行依赖）。
+
 ```bash
 pip install -e ".[dev]"      # 安装开发依赖（含 pytest）
 bash scripts/check.sh        # 冒烟/锚点命令（TST-05）：pytest 全量 + CLI 冒烟，失败非 0 退出
